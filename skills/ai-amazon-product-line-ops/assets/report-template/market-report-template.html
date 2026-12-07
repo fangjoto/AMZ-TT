@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{report_title}}</title>
+  <link rel="stylesheet" href="./report.css?v={{asset_version}}">
+  <script src="./report.js?v={{asset_version}}" defer></script>
+</head>
+<body>
+  <div class="report-shell">
+    <aside class="report-nav" aria-label="报告目录">
+      <h1>{{short_title}}</h1>
+      <p>{{marketplace}} / {{data_month}} / {{data_source}}</p>
+      <nav class="nav-group">
+        <strong>Preface</strong>
+        <a href="#summary">报告摘要</a>
+        <a href="#overview">重点看板</a>
+        <a href="#data-route">数据路线</a>
+      </nav>
+      <nav class="nav-group">
+        <strong>Market</strong>
+        <a href="#market">市场基本面</a>
+        <a href="#trend">搜索/BSR 趋势</a>
+        <a href="#keywords">关键词需求</a>
+        <a href="#operations">内容与运营门槛</a>
+      </nav>
+      <nav class="nav-group">
+        <strong>Product</strong>
+        <a href="#shape">商品集分层</a>
+        <a href="#ranking">进入排序</a>
+        <a href="#competition">竞品样本</a>
+        <a href="#voc">消费者与 VOC</a>
+      </nav>
+      <nav class="nav-group">
+        <strong>Decision</strong>
+        <a href="#risk">专利/合规</a>
+        <a href="#profit">利润测算</a>
+        <a href="#decision">进入建议</a>
+        <a href="#limitations">限制说明</a>
+        <a href="#audit">接口/文件审计</a>
+      </nav>
+    </aside>
+
+    <main class="report-main">
+      <div class="report-topbar">
+        <span class="source-tag">数据源：{{data_source}}</span>
+        <span class="source-tag">报告口径：{{data_scope}}</span>
+        <span class="source-tag">采集时间：{{collected_at}}</span>
+      </div>
+
+      <div class="report-content">
+        <header class="report-hero" id="summary">
+          <div class="hero-copy">
+            <p class="eyebrow">{{marketplace}} / {{category_path}} / {{data_month}}</p>
+            <h2>{{report_title}}</h2>
+            <ol class="hero-judgments">{{executive_judgments}}</ol>
+            <div class="hero-meta">
+              <span class="status {{decision_class}}">{{decision}}</span>
+              <span class="source-tag tooltip-badge" tabindex="0" data-tooltip="{{confidence_tooltip}}">置信度：{{confidence}}</span>
+              <span class="source-tag">样本：{{sample_scope}}</span>
+            </div>
+          </div>
+          <figure class="hero-visual">
+            <img src="{{hero_image_src}}" alt="{{hero_image_alt}}">
+            <figcaption><ol class="hero-evidence">{{hero_image_evidence}}</ol></figcaption>
+          </figure>
+        </header>
+
+        <section class="kpi-strip" aria-label="核心指标">
+          <div class="kpi-card"><span>{{kpi_1_label}}</span><strong>{{kpi_1_value}}</strong><small>{{kpi_1_source}}</small></div>
+          <div class="kpi-card"><span>{{kpi_2_label}}</span><strong>{{kpi_2_value}}</strong><small>{{kpi_2_source}}</small></div>
+          <div class="kpi-card"><span>{{kpi_3_label}}</span><strong>{{kpi_3_value}}</strong><small>{{kpi_3_source}}</small></div>
+          <div class="kpi-card"><span>{{kpi_4_label}}</span><strong>{{kpi_4_value}}</strong><small>{{kpi_4_source}}</small></div>
+          <div class="kpi-card"><span>{{kpi_5_label}}</span><strong>{{kpi_5_value}}</strong><small>{{kpi_5_source}}</small></div>
+        </section>
+
+        <section class="dashboard-panel" id="overview">
+          <div class="section-head">
+            <div>
+              <h2>重点数据总看板</h2>
+              <p>集中展示规模、结构、趋势、风险、利润和下一步动作，帮助读者先形成全局判断。</p>
+            </div>
+          </div>
+          <div class="overview-board">
+            <div class="overview-summary">
+              <!-- overview_metric_cards should render button.board-card elements with data-dashboard JSON. -->
+              <div class="board-grid">{{overview_metric_cards}}</div>
+              <aside class="board-callout">
+                <span class="status {{decision_class}}">{{decision}}</span>
+                <strong>{{overview_core_judgment}}</strong>
+                <p>{{overview_core_explanation}}</p>
+              </aside>
+            </div>
+            <div data-dashboard-target aria-live="polite"></div>
+            <div class="table-wrap overview-table">{{overview_decision_table}}</div>
+          </div>
+        </section>
+
+        <section class="dashboard-panel">
+          <div class="section-head">
+            <div>
+              <h2>关键判断</h2>
+              <p>先看结论、证据和动作，再进入详细字段核验。</p>
+            </div>
+          </div>
+          <div class="insight-grid">{{summary_insights}}</div>
+        </section>
+
+        <section class="report-section light-section" id="data-route">
+          <div class="section-head">
+            <div>
+              <h2>数据路线与字段定义</h2>
+              <p>每个结论先落字段、来源和用途，再进入分析。</p>
+            </div>
+          </div>
+          <div class="table-wrap">{{data_route_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="market">
+          <div class="section-head">
+            <div>
+              <h2>市场基本面</h2>
+              <p>先判断市场结构，再看是否值得继续拆。</p>
+            </div>
+          </div>
+          <div class="visual-grid two-col">
+            <article class="chart-card">
+              <h3>品牌销量 Top</h3>
+              <div class="chart-frame" data-chart="bar" data-series='{{brand_top_series_json}}' data-empty="未采集品牌销量字段，需补抓或用 Top 商品池聚合。"></div>
+            </article>
+            <article class="chart-card">
+              <h3>价格带分布</h3>
+              <div class="chart-frame donut-frame" data-chart="donut" data-series='{{price_band_series_json}}' data-empty="缺少价格带分母或价格字段，无法绘制环形图。"></div>
+            </article>
+          </div>
+          <div class="insight-grid">{{market_insights}}</div>
+          <div class="table-wrap product-table">{{top_products_table}}</div>
+          <div class="table-wrap">{{market_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="trend">
+          <div class="section-head">
+            <div>
+              <h2>搜索/BSR 与市场趋势</h2>
+              <p>优先用月度关键词、节点或 BSR 趋势判断旺季、淡季和供给变化，减少单月快照误判。</p>
+            </div>
+          </div>
+          <div class="visual-grid">
+            <article class="chart-card">
+              <h3>销量/销售额趋势</h3>
+              <div class="chart-frame" data-chart="sparkline" data-series='{{trend_series_json}}' data-empty="趋势未采集，不外推季节性。"></div>
+            </article>
+          </div>
+          <div class="insight-grid">{{trend_insights}}</div>
+          <div class="table-wrap">{{trend_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="keywords">
+          <div class="section-head">
+            <div>
+              <h2>关键词需求</h2>
+              <p>关键词必须路由到页面、广告、否词或待确认。</p>
+            </div>
+          </div>
+          <div class="visual-grid two-col">
+            <article class="chart-card">
+              <h3>搜索量 Top</h3>
+              <div class="chart-frame" data-chart="bar" data-series='{{keyword_volume_series_json}}' data-empty="未采集关键词搜索量，需补抓。"></div>
+            </article>
+            <article class="chart-card">
+              <h3>CPC 与竞争矩阵</h3>
+              <div class="chart-frame matrix-frame" data-chart="matrix" data-series='{{keyword_matrix_series_json}}' data-empty="缺少 CPC、搜索量或竞争字段，矩阵降级为空状态。"></div>
+            </article>
+          </div>
+          <div class="insight-grid">{{keyword_insights}}</div>
+          <div class="table-wrap">{{keyword_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="operations">
+          <div class="section-head">
+            <div>
+              <h2>内容与运营门槛</h2>
+              <p>把价格、评分、内容资产、配送和 coupon 变成进入成本。</p>
+            </div>
+          </div>
+          <div class="visual-grid three-col">
+            <article class="chart-card"><h3>评分/评论门槛</h3><div class="chart-frame" data-chart="bar" data-series='{{review_barrier_series_json}}' data-empty="未采集评分或评论数分布。"></div></article>
+            <article class="chart-card"><h3>内容资产</h3><div class="chart-frame" data-chart="bar" data-series='{{content_asset_series_json}}' data-empty="未采集 A+/视频/图片资产字段。"></div></article>
+            <article class="chart-card"><h3>配送/Coupon</h3><div class="chart-frame" data-chart="donut" data-series='{{offer_series_json}}' data-empty="缺少配送或 coupon 字段。"></div></article>
+          </div>
+          <div class="insight-grid">{{operation_insights}}</div>
+          <div class="table-wrap">{{operation_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="shape">
+          <div class="section-head">
+            <div>
+              <h2>产品形态/商品集分层</h2>
+              <p>按购买任务拆商品集，避免主品、配件、补充装和套装混算。</p>
+            </div>
+          </div>
+          <div class="visual-grid two-col">
+            <article class="chart-card">
+              <h3>商品集树状图</h3>
+              <div class="chart-frame tree-frame" data-chart="tree" data-series='{{shape_tree_json}}' data-empty="商品集判定字段不足，需补标题、主图、规格和价格。"></div>
+            </article>
+            <article class="chart-card">
+              <h3>机会矩阵</h3>
+              <div class="chart-frame matrix-frame" data-chart="matrix" data-series='{{shape_matrix_series_json}}' data-empty="缺少机会强度或竞争压力坐标。"></div>
+            </article>
+          </div>
+          <div class="insight-grid">{{shape_insights}}</div>
+          <div class="table-wrap">{{shape_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="ranking">
+          <div class="section-head">
+            <div>
+              <h2>重点款式与进入排序</h2>
+              <p>排序综合规模、Review 壁垒、新品机会、利润和供应风险。</p>
+            </div>
+          </div>
+          <div class="visual-grid">
+            <article class="chart-card">
+              <h3>爆发力评分</h3>
+              <div class="chart-frame" data-chart="bar" data-series='{{ranking_score_series_json}}' data-empty="未计算机会分，需先定义评分字段。"></div>
+            </article>
+          </div>
+          <div class="insight-grid">{{ranking_insights}}</div>
+          <div class="table-wrap">{{ranking_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="competition">
+          <div class="section-head">
+            <div>
+              <h2>竞品样本</h2>
+              <p>代表 ASIN 用于校准产品定义、内容资产和避让对象。</p>
+            </div>
+          </div>
+          <div class="asin-carousel" aria-label="代表 ASIN 图片轮播">
+            <button class="carousel-btn" type="button" data-carousel="prev" aria-label="上一组竞品">‹</button>
+            <div class="carousel-track">{{competitor_asin_cards}}</div>
+            <button class="carousel-btn" type="button" data-carousel="next" aria-label="下一组竞品">›</button>
+          </div>
+          <div class="insight-grid">{{competition_insights}}</div>
+          <div class="table-wrap product-table">{{competition_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="voc">
+          <div class="section-head">
+            <div>
+              <h2>消费者与 VOC</h2>
+              <p>{{voc_sample_scope}}</p>
+            </div>
+          </div>
+          <div class="voc-board">
+            <div class="voc-layout">
+              <aside class="voc-selector" aria-label="VOC 洞察主题选择">
+                <div class="voc-selector-head">
+                  <span>VOC 主题树</span>
+                  <strong>默认收起，点击主题后在右侧生成图形</strong>
+                  <small>{{voc_coverage_summary}}</small>
+                </div>
+                <div class="voc-root-card">
+                  <span>-</span>
+                  <strong>{{voc_root_title}}</strong>
+                  <small>{{voc_root_subtitle}}</small>
+                </div>
+                <!-- voc_topic_selector_cards renders collapsed button.voc-topic-card[data-voc] elements with aria-pressed="false" and aria-expanded="false". Required topics: 正向购买理由、负向主题优先级、未满足需求、评价词频、客户人群画像、输出动作. Choose chart type from bar/donut/sparkline/trend-combo/matrix/tree/wordcloud/wordbar/persona based on fields: date -> sparkline/trend-combo, share -> donut, frequency -> bar, severity -> matrix, words -> wordcloud + wordbar, persona -> persona. Wordcloud/wordbar series should include count/share/denominator/theme_hint so click readouts and Top5 vertical bars can show exact word data; Other/uncategorized buckets need their own wordcloud/wordbar or table audit. -->
+                {{voc_topic_selector_cards}}
+              </aside>
+              <div class="voc-stage">
+                <aside class="board-callout voc-stage-note">
+                  <span class="status risk">VOC 红线</span>
+                  <strong>{{voc_core_judgment}}</strong>
+                  <p>{{voc_core_explanation}}</p>
+                </aside>
+                <div data-voc-target aria-live="polite"></div>
+                <div class="board-grid voc-coverage-strip">{{voc_coverage_cards}}</div>
+              </div>
+            </div>
+            <div class="insight-grid">{{voc_insights}}</div>
+            <div class="table-wrap">{{voc_table}}</div>
+          </div>
+        </section>
+
+        <section class="report-section light-section" id="risk">
+          <div class="section-head">
+            <div>
+              <h2>专利/合规风险</h2>
+              <p>仅输出筛查清单和待查项，不替代法律或平台政策结论。</p>
+            </div>
+          </div>
+          <div class="table-wrap">{{risk_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="profit">
+          <div class="section-head">
+            <div>
+              <h2>利润测算</h2>
+              <p>区分接口字段、用户提供和人工假设。</p>
+            </div>
+          </div>
+          <div class="visual-grid two-col">
+            <article class="chart-card"><h3>利润结构</h3><div class="chart-frame" data-chart="bar" data-series='{{profit_series_json}}' data-empty="缺少采购、头程、FBA 或广告字段，只能做结构测算。"></div></article>
+            <article class="chart-card"><h3>保本边界</h3>{{profit_boundary_cards}}</article>
+          </div>
+          <div class="insight-grid">{{profit_insights}}</div>
+          <div class="table-wrap">{{profit_table}}</div>
+        </section>
+
+        <section class="dashboard-panel" id="decision">
+          <div class="section-head">
+            <div>
+              <h2>进入建议</h2>
+              <p>把证据转成 Go / Validate / Hold / No-Go 和执行路线。</p>
+            </div>
+            <span class="status {{decision_class}}">{{decision}}</span>
+          </div>
+          <div class="action-list">{{action_items}}</div>
+        </section>
+
+        <section class="report-section light-section" id="limitations">
+          <div class="section-head">
+            <div>
+              <h2>数据来源与限制</h2>
+              <p>说明空返回、人工假设、待查政策和不可外推结论。</p>
+            </div>
+          </div>
+          <div class="insight-grid">{{limitations}}</div>
+          <div class="table-wrap">{{layout_review_table}}</div>
+          <p class="footnotes">{{footnotes}}</p>
+        </section>
+
+        <section class="report-section light-section" id="audit">
+          <div class="section-head">
+            <div>
+              <h2>接口/文件审计</h2>
+              <p>审计可放在末尾以保证阅读流畅，但必须记录请求、文件、有效响应、失败/限流、缓存和纳入口径。</p>
+            </div>
+            <span class="status {{audit_status_class}}">{{audit_status}}</span>
+          </div>
+          <div class="audit-grid">{{audit_metrics}}</div>
+          <div class="table-wrap">{{audit_table}}</div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "发货单整理与报关汇总"
+  short_description: "从发货单生成货物明细和报关汇总，处理箱重分摊、数量差异并二次复查"
+  default_prompt: "请用 $shipment-customs-workbook 按本票发货单和实称重量整理货物明细与报关信息，完成后进行二次复查。"

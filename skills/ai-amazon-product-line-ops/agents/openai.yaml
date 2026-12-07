@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 亚马逊产品线运营"
+  short_description: "市场、Listing、广告、利润库存、售后Case与运营SOP"
+  default_prompt: "使用 $ai-amazon-product-line-ops 根据我提供的产品、市场、Listing、广告、利润库存、退货或Case资料，完成证据审计、运营分析和可执行方案。"

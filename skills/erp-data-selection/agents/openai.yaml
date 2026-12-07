@@ -1,0 +1,5 @@
+interface:
+  display_name: "ERP数据选品"
+  short_description: "分析美国站SKU与父体链接，规划新品并维护选品数据库"
+  default_prompt: "使用 $erp-data-selection 分析ERP商品数据并规划新品选品。"
+

@@ -1,0 +1,500 @@
+{
+  "version": "0.2",
+  "source": "User supplied on 2026-10-08; custom exclusion list, not a universal platform ban",
+  "groups": {
+    "interaction": [
+      "review",
+      "evaluation",
+      "comment",
+      "feedback",
+      "rating",
+      "star",
+      "positive",
+      "negative",
+      "critical",
+      "bad",
+      "level",
+      "appraise",
+      "amend",
+      "change",
+      "modify",
+      "alter",
+      "withdraw",
+      "retract",
+      "edit",
+      "remove",
+      "delete",
+      "update",
+      "revise",
+      "erase",
+      "cancel",
+      "wipe out"
+    ],
+    "antimicrobial": [
+      "Antimicrobial",
+      "Antibacterial",
+      "Bacteriostatic",
+      "Sterilization",
+      "Antifungal",
+      "Sanitize-Blight",
+      "Nontoxic",
+      "Anti-toxic",
+      "Disinfect",
+      "Sterilize",
+      "Remove allergens",
+      "Anti-flu",
+      "Stop-Microbe/Mildew"
+    ],
+    "general": [
+      "Hot Sale",
+      "Chrismas Sale",
+      "Brand New",
+      "Best Seller",
+      "Seen on TV",
+      "Popular Best",
+      "Top Seller",
+      "0ffer of the day",
+      "Best Gift Ever",
+      "100% Quality",
+      "Free worldwide shipping",
+      "Buy 2 Get 1 Free",
+      "Guaranteed or Money Back",
+      "New colors available",
+      "New arrival",
+      "Money Back",
+      "Limited edition",
+      "Perfect Fit",
+      "Great Price",
+      "Prime day deals",
+      "High Quality",
+      "Warranty",
+      "Contact",
+      "Guarrantee",
+      "Free-standing",
+      "Lifetime"
+    ],
+    "pest": [
+      "Mites",
+      "Insects",
+      "Pests",
+      "Bug",
+      "Mosquitos",
+      "Mitigating any pest",
+      "Insecticidal",
+      "Repel insects",
+      "Repel or slow down any pest",
+      "Insecticide",
+      "Pesticide",
+      "Insect repellent",
+      "Repel-Pesticides",
+      "Rat",
+      "Mouse"
+    ],
+    "environment": [
+      "Eco-friendly",
+      "Healthy",
+      "Environment friendly",
+      "Non-toxic",
+      "Environmental Protection",
+      "Non-poisonous",
+      "Non-injurious",
+      "Harmless",
+      "All natural",
+      "Hygience"
+    ],
+    "prevention": [
+      "Anti-mold",
+      "Anti-Mites",
+      "Insect prevention",
+      "Anti-Fouling",
+      "Preservatives",
+      "Anti-virus",
+      "Prevent or inhibit the growth of bacteria",
+      "Resistant for mosquitoes &ants"
+    ],
+    "device": [
+      "Water filtration",
+      "Filter air",
+      "Sounder",
+      "Ground vibrator"
+    ],
+    "religion": [
+      "Admittance rites",
+      "Angel",
+      "Archbishop",
+      "Artisan",
+      "Atheism/atheist",
+      "Believer",
+      "Christianity",
+      "Christian",
+      "Church",
+      "confession",
+      "Immortality",
+      "Jesus Christ",
+      "meditation",
+      "Priest",
+      "Religious sect",
+      "Religious belief",
+      "Allah"
+    ]
+  },
+  "aliases": {
+    "review": [
+      "reviews",
+      "reviewed",
+      "reviewing"
+    ],
+    "evaluation": [
+      "evaluations",
+      "evaluate",
+      "evaluated",
+      "evaluating"
+    ],
+    "comment": [
+      "comments",
+      "commented",
+      "commenting"
+    ],
+    "rating": [
+      "ratings",
+      "rated"
+    ],
+    "star": [
+      "stars",
+      "starred"
+    ],
+    "positive": [
+      "positively"
+    ],
+    "negative": [
+      "negatively"
+    ],
+    "critical": [
+      "critically"
+    ],
+    "bad": [
+      "badly",
+      "worse",
+      "worst"
+    ],
+    "level": [
+      "levels",
+      "leveled",
+      "levelled",
+      "leveling",
+      "levelling"
+    ],
+    "appraise": [
+      "appraised",
+      "appraises",
+      "appraising",
+      "appraisal"
+    ],
+    "amend": [
+      "amends",
+      "amended",
+      "amending"
+    ],
+    "change": [
+      "changes",
+      "changed",
+      "changing"
+    ],
+    "modify": [
+      "modifies",
+      "modified",
+      "modifying",
+      "modification"
+    ],
+    "alter": [
+      "alters",
+      "altered",
+      "altering"
+    ],
+    "withdraw": [
+      "withdraws",
+      "withdrew",
+      "withdrawn",
+      "withdrawing"
+    ],
+    "retract": [
+      "retracts",
+      "retracted",
+      "retracting"
+    ],
+    "edit": [
+      "edits",
+      "edited",
+      "editing"
+    ],
+    "remove": [
+      "removes",
+      "removed",
+      "removing",
+      "removal"
+    ],
+    "delete": [
+      "deletes",
+      "deleted",
+      "deleting"
+    ],
+    "update": [
+      "updates",
+      "updated",
+      "updating"
+    ],
+    "revise": [
+      "revises",
+      "revised",
+      "revising"
+    ],
+    "erase": [
+      "erases",
+      "erased",
+      "erasing"
+    ],
+    "cancel": [
+      "cancels",
+      "cancelled",
+      "canceled",
+      "cancelling",
+      "canceling"
+    ],
+    "wipe out": [
+      "wipes out",
+      "wiped out",
+      "wiping out"
+    ],
+    "Antimicrobial": [
+      "anti microbial"
+    ],
+    "Antibacterial": [
+      "anti bacterial"
+    ],
+    "Sterilization": [
+      "sterilisation"
+    ],
+    "Antifungal": [
+      "anti fungal"
+    ],
+    "Sanitize-Blight": [
+      "sanitize",
+      "sanitise",
+      "sanitizing",
+      "sanitising"
+    ],
+    "Nontoxic": [
+      "non toxic"
+    ],
+    "Anti-toxic": [
+      "antitoxic"
+    ],
+    "Disinfect": [
+      "disinfects",
+      "disinfected",
+      "disinfecting",
+      "disinfection",
+      "disinfectant"
+    ],
+    "Sterilize": [
+      "sterilise",
+      "sterilizes",
+      "sterilized",
+      "sterilizing",
+      "sterilises",
+      "sterilised",
+      "sterilising"
+    ],
+    "Remove allergens": [
+      "removes allergens",
+      "allergen removal"
+    ],
+    "Anti-flu": [
+      "antiflu"
+    ],
+    "Stop-Microbe/Mildew": [
+      "stop microbe",
+      "stop microbes",
+      "stop mildew",
+      "mildew"
+    ],
+    "Chrismas Sale": [
+      "Christmas sale"
+    ],
+    "Best Seller": [
+      "bestseller",
+      "best sellers",
+      "bestsellers"
+    ],
+    "Top Seller": [
+      "top sellers"
+    ],
+    "0ffer of the day": [
+      "offer of the day"
+    ],
+    "New colors available": [
+      "new colours available"
+    ],
+    "New arrival": [
+      "new arrivals"
+    ],
+    "Warranty": [
+      "warranties"
+    ],
+    "Contact": [
+      "contacts",
+      "contacting",
+      "contacted"
+    ],
+    "Guarrantee": [
+      "guarantee",
+      "guaranteed",
+      "guarantees",
+      "guaranteeing"
+    ],
+    "Free-standing": [
+      "freestanding"
+    ],
+    "Mites": [
+      "mite"
+    ],
+    "Insects": [
+      "insect"
+    ],
+    "Pests": [
+      "pest"
+    ],
+    "Bug": [
+      "bugs"
+    ],
+    "Mosquitos": [
+      "mosquito",
+      "mosquitoes"
+    ],
+    "Insecticide": [
+      "insecticides"
+    ],
+    "Pesticide": [
+      "pesticides"
+    ],
+    "Rat": [
+      "rats"
+    ],
+    "Mouse": [
+      "mice"
+    ],
+    "Eco-friendly": [
+      "ecofriendly"
+    ],
+    "Environment friendly": [
+      "environmentally friendly"
+    ],
+    "Non-toxic": [
+      "nontoxic"
+    ],
+    "Non-poisonous": [
+      "nonpoisonous"
+    ],
+    "Non-injurious": [
+      "noninjurious"
+    ],
+    "Hygience": [
+      "hygiene",
+      "hygienic"
+    ],
+    "Anti-mold": [
+      "anti mould",
+      "antimold",
+      "antimould"
+    ],
+    "Anti-Mites": [
+      "anti mite",
+      "antimite",
+      "antimites"
+    ],
+    "Anti-Fouling": [
+      "antifouling"
+    ],
+    "Preservatives": [
+      "preservative"
+    ],
+    "Anti-virus": [
+      "antivirus",
+      "antiviral"
+    ],
+    "Resistant for mosquitoes &ants": [
+      "resistant for mosquitoes and ants"
+    ],
+    "Sounder": [
+      "sounders"
+    ],
+    "Ground vibrator": [
+      "ground vibrators"
+    ],
+    "Angel": [
+      "angels"
+    ],
+    "Archbishop": [
+      "archbishops"
+    ],
+    "Artisan": [
+      "artisans"
+    ],
+    "Atheism/atheist": [
+      "atheism",
+      "atheist",
+      "atheists"
+    ],
+    "Believer": [
+      "believers"
+    ],
+    "Christian": [
+      "Christians"
+    ],
+    "Church": [
+      "churches"
+    ],
+    "confession": [
+      "confessions"
+    ],
+    "Priest": [
+      "priests"
+    ]
+  },
+  "style_exclusions": {
+    "time_sensitive": [
+      "today",
+      "tonight",
+      "currently",
+      "now available",
+      "this week",
+      "this month",
+      "this year",
+      "latest",
+      "newest",
+      "just launched",
+      "limited time",
+      "while supplies last",
+      "sale ends",
+      "hurry",
+      "this season",
+      "new",
+      "now",
+      "soon",
+      "recent",
+      "recently",
+      "seasonal",
+      "trending"
+    ],
+    "disparagement": [
+      "inferior competitors",
+      "cheap competitors",
+      "unlike cheap alternatives",
+      "better than competitors",
+      "other brands fail",
+      "seconds faster",
+      "in seconds",
+      "instant results"
+    ]
+  }
+}

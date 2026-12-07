@@ -1,0 +1,4 @@
+interface:
+  display_name: "报关单运费计算"
+  short_description: "按核对表结算重、方数和目的仓单价反推每票国际段运费并核对合计"
+  default_prompt: "请用 $customs-freight-calculation 根据数据确认核对表和本批目的仓单价，计算每票国际段运费及人民币合计。"
