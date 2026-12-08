@@ -1,0 +1,4 @@
+interface:
+  display_name: "ImgBB 图片直链"
+  short_description: "上传单张或多张商品图片，核验直链并按色号或 SKU 分栏输出"
+  default_prompt: "使用 $imgbb-direct-links 将我指定的图片上传到 ImgBB，并按原顺序列出文件名和图片直链。"
