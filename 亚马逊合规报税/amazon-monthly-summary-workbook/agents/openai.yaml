@@ -1,0 +1,4 @@
+interface:
+  display_name: "亚马逊月报填表与复查"
+  short_description: "按主体和店铺将多站点月报填入第一张统计表，并逐行复查金额和人民币换算"
+  default_prompt: "使用 $amazon-monthly-summary-workbook 填写本批亚马逊月报，先确认主体、店铺和简称，交付前对照原始 PDF 再复查一次。"
