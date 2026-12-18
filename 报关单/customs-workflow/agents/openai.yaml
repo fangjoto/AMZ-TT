@@ -1,0 +1,4 @@
+interface:
+  display_name: "报关单主进程"
+  short_description: "按本批资料制作报关表、核算国际段运费、提取报关单并交叉核对"
+  default_prompt: "使用 $customs-workflow 处理本批报关资料，完成有依据的项目，复核后列出差异和待补项。"
