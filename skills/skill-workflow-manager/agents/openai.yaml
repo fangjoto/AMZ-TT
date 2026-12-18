@@ -1,0 +1,3 @@
+interface:
+  display_name: "Skills 主进程与版本维护"
+  short_description: "整理多技能主进程，编写通用 AI 用法，记录版本并核对仓库与本机差异"

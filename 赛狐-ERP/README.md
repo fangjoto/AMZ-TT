@@ -1,20 +1,20 @@
 # 赛狐 ERP 选品
 
-**主进程 v1.0.0** · 修订于 2026-12-18 23:23（北京时间）
+**主进程 v1.0.1** · 修订于 2026-12-18 23:42（北京时间）
 
 [使用方法与示例](主进程.md) · [主进程执行规则](erp-data-selection/SKILL.md) · [GitHub 全部提交](https://github.com/fangjoto/AMZ-TT/commits/main/赛狐-ERP)
 
-安装本目录的 7 个技能后，可直接使用原有入口 `$erp-data-selection`。它负责协调六个环节，各环节也可以单独使用。
+向 AI 提供这组技能文件，或在支持技能的环境中安装本目录的 7 个技能。赛狐 ERP 选品主进程负责协调六个环节，各环节也可以单独使用。
 
-> 用 `$erp-data-selection` 分析美国站近期经营表现，先给我可复制的新品方向和理由，等我确认目标数量后再分配名额。
+> 按赛狐 ERP 选品主进程分析美国站近期经营表现，先给我可复制的新品方向和理由，等我确认目标数量后再分配名额。
 
 ## 各技能的更新时间
 
-下表是 v1.0.0 整理时的记录，时间均为北京时间。点击「历史」查看每个目录此后的提交，再点提交标题查看具体修改。业务分析采用的销售期间、库存快照和取数时间会在分析结果中另行注明。
+下表是 v1.0.1 整理时的记录，时间均为北京时间。点击「历史」查看每个目录的提交，再点提交标题查看具体修改。业务分析采用的销售期间、库存快照和取数时间会在分析结果中另行注明。
 
 | 技能 | 本版收录的最近改动 | 查看改动 |
 | --- | --- | --- |
-| [选品主进程](erp-data-selection/SKILL.md) | 2026-12-18 23:23 | [历史](https://github.com/fangjoto/AMZ-TT/commits/main/赛狐-ERP/erp-data-selection) |
+| [选品主进程](erp-data-selection/SKILL.md) | 2026-12-18 23:42 | [历史](https://github.com/fangjoto/AMZ-TT/commits/main/赛狐-ERP/erp-data-selection) |
 | [数据接收](erp-data-intake/SKILL.md) | 2026-12-08 21:26 | [历史](https://github.com/fangjoto/AMZ-TT/commits/main/赛狐-ERP/erp-data-intake) |
 | [SKU 经营分析](erp-sku-performance/SKILL.md) | 2026-12-08 21:59 | [历史](https://github.com/fangjoto/AMZ-TT/commits/main/赛狐-ERP/erp-sku-performance) |
 | [选品排除与状态](erp-selection-filter/SKILL.md) | 2026-12-08 21:59 | [历史](https://github.com/fangjoto/AMZ-TT/commits/main/赛狐-ERP/erp-selection-filter) |
@@ -23,6 +23,10 @@
 | [选品数据库](erp-selection-database/SKILL.md) | 2026-12-08 21:22 | [历史](https://github.com/fangjoto/AMZ-TT/commits/main/赛狐-ERP/erp-selection-database) |
 
 ## 更新记录
+
+### 2026-12-18 23:42 · 主进程 v1.0.1
+
+- 使用说明和示例改为通用 AI 表述，补充直接提供技能文件和导出表的用法。六个子技能及项目排除规则不变。
 
 ### 2026-12-18 23:23 · 主进程 v1.0.0
 
