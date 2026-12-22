@@ -1,0 +1,4 @@
+interface:
+  display_name: "Amazon Listing 一体化"
+  short_description: "遵循人工分级，生成逐 MSKU 文案、组合亮点、ST 及可编辑 HTML"
+  default_prompt: "用 $amazon-listing-unified 按任务表、人工分级词库和产品表生成全变体 Listing，保留标题件数，用尺寸和词根组合亮点，核对覆盖并导出可编辑 HTML。"

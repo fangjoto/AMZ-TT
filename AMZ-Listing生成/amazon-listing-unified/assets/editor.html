@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Listing 编辑台 · V4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#142948;font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif}main,.bar{width:min(1280px,94%);margin:auto}header{background:white;border-bottom:1px solid #dfe6f3;position:sticky;top:0;z-index:3}.bar,.row,.head,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{min-height:66px;padding:10px 0}.brand{font-size:17px;font-weight:650}.mark{font:700 19px/1 Georgia;color:white;background:#2355c7;padding:8px 10px;border-radius:10px}i{flex:1}h1{font:normal clamp(22px,3vw,34px)/1.2 Georgia,"Microsoft YaHei",serif;margin:0 0 7px}.hero{background:linear-gradient(112deg,#eef3ff,#dae6ff);border:1px solid #d8e2f5;border-radius:16px;margin:22px 0 18px;padding:23px 26px;overflow-wrap:anywhere;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-48px;top:-106px;width:365px;height:340px;opacity:.24;background:repeating-radial-gradient(ellipse at center,transparent 0px,transparent 8px,#698adb 9px,transparent 10px);transform:rotate(26deg);border-radius:100%;pointer-events:none}
+button,input,textarea,select{font:inherit;border:1px solid #d7dfed;border-radius:8px;padding:8px 11px;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-size:13px;font-weight:550;white-space:nowrap}button:hover{background:#edf3ff;color:#194dc1}.primary{background:#2456cd;border-color:#2456cd;color:white}.primary:hover{color:white;background:#143fa0}.layout{display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:20px;margin-bottom:32px}aside,section{border:1px solid #dce5f2;background:white;min-width:0;border-radius:15px;box-shadow:0 4px 12px #112c5d05}
+aside{padding:18px 12px;position:sticky;top:82px}aside b{padding:0 6px;font-size:16px}#find{width:100%;margin:12px 0 8px;background:#f7f9fd}#vars{max-height:calc(100vh - 230px);overflow:auto;scrollbar-width:thin}#vars button{display:block;width:100%;border:0;white-space:normal;overflow-wrap:anywhere;text-align:left;margin:3px 0;padding:10px 8px}#vars button.active{background:#ebf1ff;color:#2454bb}#vars small{display:block;font-weight:400}.head{padding:16px 24px;border-bottom:1px solid #e6ecf5;overflow-wrap:anywhere}.head strong{font-size:17px}.head div{min-width:0}nav{gap:20px;flex-wrap:nowrap;overflow-x:auto;border-bottom:1px solid #e0e6f0;padding:0 24px}nav button{padding:17px 0;border:none;border-bottom:3px solid transparent;border-radius:0;font-size:14px;color:#5a6e8d}nav button.active{color:#2152c1;border-color:#2152c1}#content{padding:22px 24px}small,.hint{color:#637490;font-size:12.5px}.hint{padding:11px 15px;background:#eef4fe;color:#435d86;border-radius:9px;margin-bottom:17px;overflow-wrap:anywhere}.warn{color:#ae3a21!important}.good{color:#087564}label{display:block;margin:0 0 18px;font-weight:600}textarea{display:block;width:100%;min-height:48px;resize:vertical;font-weight:400;background:#fcfdff;padding:11px 13px;font-size:15px;margin-top:6px;line-height:1.55}.row>button{padding:4px 10px;font-size:12.5px}.plain{background:transparent;border:0;color:#2658cb}.row{gap:9px}.row small{font-weight:400}input:focus,select:focus,textarea:focus{outline:2px solid #b7cafa;border-color:#5887ee}h3{margin:21px 0 13px;border-top:1px solid #e1e7f2;padding-top:16px;font-size:16px}h3:first-child{margin-top:0;border:0;padding:0}p{margin:8px 0 13px;overflow-wrap:anywhere}.tag{display:inline-block;font-size:12px;border-radius:6px;background:#edf3ff;color:#2755b0;padding:2px 7px;margin:0 5px 5px 0;font-weight:500;overflow-wrap:anywhere}
+.card{padding:15px 17px;border-radius:10px;border:1px solid #dee5f0;margin:13px 0}.card.chosen{border-color:#7ea4f6;background:#f6f9ff}.card p{font-size:15px}details summary{cursor:pointer;font-size:13px;color:#355ca0}summary+div{margin-top:10px}.scroll{overflow:auto;max-height:64vh;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e6edf7}th{position:sticky;top:0;background:#eef3fb;white-space:nowrap}td:first-child{min-width:150px;overflow-wrap:anywhere}td:not(:first-child){white-space:nowrap}#report{margin:11px 0}#q{min-width:160px;flex:1}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);border-radius:9px;background:#142b52;color:white;padding:11px 20px;z-index:4}#toast:empty{display:none}.sectionline{display:flex;gap:9px;margin:10px 0;flex-wrap:wrap}.front{font-size:14px;font-weight:600}
+@media(max-width:850px){.layout{grid-template-columns:100%;gap:12px}aside{position:static;padding:11px 14px}#vars{display:flex;gap:7px;max-height:none;overflow:auto}#vars button{white-space:nowrap;width:auto;flex-shrink:0}#find{margin:0 0 4px 6px;width:54%}.hero:after{display:none}#content,.head,.hero{padding:15px}nav{padding:0 15px;gap:17px}.bar{gap:6px}.brand{font-size:14px}.mark{font-size:15px}.bar small{display:none}.bar button{font-size:12px;padding:7px}.row{gap:6px}.hero{margin:12px 0}}
+</style></head>
+<body><header><div class="bar"><span class="mark">L</span><span class="brand">Listing 编辑台</span><i></i><small id="state">本地文件 · V4</small><button data-a="csv">导出 CSV</button><button class="primary" data-a="save">保存 HTML</button></div></header>
+<main><div class="hero"><h1 id="product"></h1><div id="intro"></div></div><div class="layout"><aside><b id="num"></b><input type="search" id="find" placeholder="查找 MSKU 或颜色" aria-label="查找 MSKU 或颜色"><div id="vars"></div></aside><section><nav></nav><div class="head" id="who"></div><div id="content"></div></section></div></main><div role="status" id="toast"></div>
+<script id="db" type="application/json">@@DATA@@</script>
+<script id="draft" type="application/json">null</script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],raw='<!doctype html>\n'+document.documentElement.outerHTML;
+const db=JSON.parse($('#db').textContent),start=JSON.parse($('#draft').textContent),clone=x=>JSON.parse(JSON.stringify(x));
+const data=start?.data||clone(db.initial),esc=t=>String(t??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'})[k]),len=t=>Array.from(t).length;
+const norm=t=>t.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' '),words=t=>norm(t).match(/[\p{L}\p{N}]+/gu)||[];
+const re=w=>new RegExp((/^[a-z0-9]/.test(w)?'(?<![a-z0-9])':'')+w.replace(/[.*+?^\x24()|[\]\\{}]/g,'\\$&')+(/[a-z0-9]$/.test(w)?'(?![a-z0-9])':''),'g');
+const patterns=db.catalog.map(x=>re(norm(x[1]))),bags=db.catalog.map(x=>new Set(words(x[1])));
+const tabs=['Listing 文案','亮点组合','十点选稿','问答与场景','关键词覆盖'],names=['标题','亮点','优选五点','长描述'];
+let idx=start?.idx||0,tab=start?.tab||0,dirty=false,timer,filter='all',query='',report=[];
+const v=()=>data[idx],r=()=>db.ref[idx],tag=s=>'<span class="tag">'+esc(s)+'</span>',btn=(a,t,c='')=>'<button class="'+c+'" data-a="'+esc(a)+'">'+esc(t)+'</button>',gap='<i></i>';
+function notify(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',2500)}
+function change(){dirty=true;$('#state').textContent='有修改 · 请保存 HTML'}
+function download(body,name,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([body],{type}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),40000)}
+function save(){
+ const mark='<script id="draft" type="application/json">',a=raw.indexOf(mark)+mark.length,b=raw.indexOf('<'+'/script>',a);
+ const text=JSON.stringify({data,idx,tab}).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+ download(raw.slice(0,a)+text+raw.slice(b),'Listing-'+Date.now()+'.html','text/html;charset=utf-8');dirty=false;$('#state').textContent='已生成 HTML 副本';notify('已生成包含全部子体的副本')
+}
+function csv(rows,name){
+ const quote=s=>{let t=String(s??'');if(/^\s*[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+ download('\ufeff'+rows.map(a=>a.map(quote).join(',')).join('\r\n'),name+'.csv','text/csv;charset=utf-8')
+}
+function exportAll(){csv([['父体SKU','MSKU','Title','Item Highlights',...Array.from({length:5},(_,i)=>'Bullet '+(i+1)),'Description','ST','ST状态','新增','回用',...Array.from({length:10},(_,i)=>'短描述 '+(i+1))],...data.map((d,i)=>[db.ref[i].parent,db.ref[i].sku,d.title,d.highlights,...d.b,d.description,d.st,d.stale?'待重算':'已计算',d.stale?'':d.added.join(' '),d.stale?'':d.reused.join(' '),...d.p])],'Listing')}
+function path(key,value){const a=key.split('.');let d=v();for(let x of a.slice(0,-1))d=d[x];if(value!==undefined)d[a.at(-1)]=value;return d[a.at(-1)]}
+const front=()=>[v().title,v().highlights,...v().b,v().description].map(norm),joined=()=>front().join('\n');
+function field(k,title,max=0,min=1){
+ return '<label><div class="row">'+esc(title)+gap+'<small></small>'+btn('copy:'+k,'复制','plain')+'</div><textarea rows="1" spellcheck="false" aria-label="'+esc(title)+'" data-k="'+k+'" data-cap="'+max+'" data-min="'+min+'">'+esc(path(k))+'</textarea></label>'
+}
+function resize(el){el.style.height='1px';el.style.height=(el.scrollHeight+2)+'px'}
+function count(el){const n=len(el.value),max=+el.dataset.cap,small=el.parentNode.querySelector('small');small.textContent=n+(max?' / '+max:' 字符');small.className=(max&&n>max)||n<+el.dataset.min?'warn':'';resize(el)}
+function sidebar(){
+ const t=norm($('#find').value);$('#vars').innerHTML=db.ref.map((x,i)=>norm(x.parent+' '+x.sku+' '+x.color).includes(t)?'<button data-a="variant:'+i+'" class="'+(i===idx?'active':'')+'">'+esc(x.color||x.sku||'单品')+'<small>'+esc(x.sku||x.parent)+'</small></button>':'').join('')||'<p class="hint">未找到变体</p>'
+}
+function matches(){
+ const t=joined(),hi=norm(v().highlights),ws=new Set(words(t)),hs=new Set(words(hi)),sections=[norm(v().title),hi,v().b.map(norm).join('\n'),norm(v().description),v().p.map(norm).join('\n'),v().qa.flatMap(q=>q.slice(0,2)).map(norm).join('\n'),v().cases.flat().map(norm).join('\n'),norm(v().st)];
+ const status=(s,j,exact)=>{if(exact)return '原型完整覆盖';const n=[...bags[j]].filter(w=>s.has(w)).length;return !n?'未覆盖':n===bags[j].size?'组合覆盖':'部分覆盖'};
+ return db.catalog.map((e,j)=>{const a=sections.map(x=>(x.match(patterns[j])||[]).length),total=a[0]+a[1]+a[2]+a[3];return {e,j,a,total,hi:status(hs,j,a[1]),match:status(ws,j,total)}})
+}
+function missing(){
+ if(!$('#missing'))return;
+ const t=joined(),l=db.catalog.filter((e,j)=>e[0][0]==='K'&&e[3]===1&&!t.match(patterns[j]));
+ $('#missing').innerHTML=l.length?'<b>一级词尚未连续命中 '+l.length+' 条</b>　'+l.map(x=>esc(x[1])).join(' · '):'一级关键词无待补原型';
+}
+function details(){
+ if(!$('#detail'))return;
+ const d=v(),size=r().size;
+ const wrong=size&&((d.pos==='title')?(!d.title.includes(size)||d.highlights.includes(size)):(!d.highlights.includes(size)||d.title.includes(size)));
+ $('#detail').innerHTML=(wrong?'<p class="warn">尺寸位置与设置不符</p>':'')+(d.stale?'<p class="warn">前台或 ST 已编辑，新增和回用清单待重新计算。</p>':'<b>首轮新增</b>　'+esc(d.added.join(' ')||'无')+'<br><b>后续回用</b>　'+esc(d.reused.join(' ')||'无'))+'<br>ST 剩余 '+(r().limit-len(d.st))+' 字符'
+}
+function main(){
+ return field('title','商品标题 · Title',75)+field('highlights','商品亮点 · Item Highlights',125)+'<div class="row">'+btn('tab:1','选择亮点组合')+gap+btn('tab:2','从十点中选用')+'</div><h3>优选五点</h3>'+v().b.map((_,i)=>field('b.'+i,'卖点 '+(i+1),150,50)).join('')+field('description','长描述 · Description')+'<div class="hint" id="missing"></div>'+field('st','后台搜索词 · ST',r().limit,0)+'<div class="hint" id="detail"></div><div class="row">'+btn('recalc','重新计算 ST','primary')+btn('tab:4','查看覆盖')+gap+btn('reset','恢复本子体')+'</div>'
+}
+function highlights(){
+ const x=r(),d=v(),opts=x.options[d.pos];
+ return (x.size?'<div class="row"><b>产品尺寸　'+esc(x.size)+'</b>'+gap+btn('position:highlights','放在亮点',d.pos==='highlights'?'primary':'')+btn('position:title','放在标题',d.pos==='title'?'primary':'')+'</div>':'')+
+ '<h3>当前内容</h3>'+field('title','标题',75)+field('highlights','亮点',125)+'<div class="hint">按原始分级生成四组候选。分数依次考虑一级、二级、完整短语、频次与占比、新增词根和字符利用率。切换尺寸位置后，可重新选用下方组合。</div>'+
+ opts.map(o=>'<div class="card '+(o.text===d.highlights?'chosen':'')+'"><div class="row"><b>'+o.mode+' · '+esc(o.name)+'</b><small>'+o.score.toFixed(2)+' 分 · '+o.characters+' / 125</small>'+gap+btn('adopt:'+o.mode,'选用')+'</div><p>'+esc(o.text)+'</p><details><summary>查看词根组合 · '+o.roots.length+' 个词根</summary><div>'+o.groups.map(g=>'<p>'+tag(g.text)+' '+esc(g.keyword_ids.join(' + ')||'单词根')+'　'+esc(g.root_ids.join(' · '))+'</p>').join('')+'<small>得分明细　'+o.components.join(' / ')+'</small></div></details></div>').join('')
+}
+function ten(){
+ return '<div class="hint">先编辑备选，再指定要替换的卖点。纯文本选用会去除表情和装饰括号。</div>'+v().p.map((s,i)=>'<div class="card">'+field('p.'+i,'备选 '+(i+1),150,50)+'<div class="row"><select aria-label="替换位置" id="slot'+i+'">'+v().b.map((_,j)=>'<option value="'+j+'" '+(i%5===j?'selected':'')+'>替换第 '+(j+1)+' 点</option>').join('')+'</select>'+btn('plain:'+i,'选用纯文本')+btn('emoji:'+i,'保留表情')+'</div></div>').join('')
+}
+function qa(){
+ const state={confirmed:'已确认',inferred:'条件建议',unconfirmed:'待核实'};
+ return '<div class="row"><b>问答候选</b>'+gap+btn('qcsv','导出本子体问答与场景')+'</div>'+v().qa.map((q,i)=>'<h3>QA '+(i+1)+'　'+tag(state[q[2]])+'</h3>'+field('qa.'+i+'.0','问题',100)+field('qa.'+i+'.1','回答',250)).join('')+'<h3>卖家场景文案</h3>'+v().cases.map((q,i)=>field('cases.'+i+'.0','场景 '+(i+1)+' · 标题',50)+field('cases.'+i+'.1','正文',200)).join('')
+}
+function keywords(){
+ report=matches();
+ return '<div class="hint">人工等级只读。前台合计只统计标题、亮点、五点和长描述。组合覆盖表示词根已齐，原型仍未连续出现。</div><div class="row"><input id="q" type="search" placeholder="查找关键词或词根" value="'+esc(query)+'"><select id="filter">'+[['all','全部条目'],['high','一级精准'],['missing','一级原型待补'],['kw','关键词'],['roots','词根'],['hidden','隐藏行'],['blank','空白未标注'],['new','未收录']].map(([k,t])=>'<option value="'+k+'" '+(k===filter?'selected':'')+'>'+t+'</option>').join('')+'</select>'+btn('kc','导出本子体词表')+'</div><div id="report"></div><div class="scroll"><table><thead><tr>'+['原词','人工等级','亮点状态','前台状态','精确次数','ST','频次','占比','ABA 排名','字段限制'].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody></tbody></table></div>'
+}
+function rows(){
+ const list=report.filter(({e,total})=>norm(e[1]).includes(norm(query))&&({all:true,high:e[3]===1,missing:e[0][0]==='K'&&e[3]===1&&!total,kw:e[0][0]==='K',roots:e[0][0]==='R',hidden:e[8],blank:!e[2],new:e[3]===6})[filter]);
+ const n=list.filter(o=>o.total>0).length,m=list.filter(o=>o.match==='组合覆盖').length;
+ $('#report').innerHTML=tag('共 '+list.length+' 条')+tag('原型 '+n)+tag('组合 '+m)+tag('合计覆盖 '+(list.length?(100*(n+m)/list.length).toFixed(1)+'%':'—'));
+ $('tbody').innerHTML=list.map(({e,a,hi,match,total})=>'<tr><td>'+esc(e[1])+'<br><small>'+esc(e[0])+(e[8]?' · 隐藏行':'')+'</small></td>'+[e[2]||'未标注',hi,match,total,a[7],e[6]??'—',e[7]||'—',e[4]??'—',r().restrictions[e[0]]||'—'].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')
+}
+function render(){
+ sidebar();$('nav').innerHTML=tabs.map((s,i)=>btn('tab:'+i,s,i===tab?'active':'')).join('');
+ $('nav button.active').scrollIntoView({block:'nearest',inline:'nearest'});
+ $('#who').innerHTML='<div><strong>'+esc(r().color||r().sku||'单品')+'</strong><br><small>父体 SKU　'+esc(r().parent||'—')+'　　MSKU　'+esc(r().sku||'—')+'</small></div>'+gap+btn('allcopy','复制正文');
+ $('#content').innerHTML=[main,highlights,ten,qa,keywords][tab]();
+ all('textarea').forEach(count);missing();details();if(tab===4)rows()
+}
+function recalc(){
+ const x=r(),d=v(),f=front(),excluded=new Set();
+ const contains=(s,w)=>!!s.match(re(w));
+ const list=x.slots.map(o=>({...o,seen:x.families[o.family].some(w=>f.some(s=>contains(s,w)))})).sort((a,b)=>a.seen-b.seen||a.level-b.level||(a.aba||Infinity)-(b.aba||Infinity)||(b.volume??-1)-(a.volume??-1)||a.order-b.order);
+ const aliases=new Map();
+ for(const [k,a] of Object.entries(x.families))for(const w of a)if(w!==k)aliases.set(w,k);
+ const keys=o=>[...new Set([o.family,...o.term.split(' ').map(w=>aliases.get(w)||w)])];
+ const forbidden=x.blocked.filter(Boolean).sort((a,b)=>b.length-a.length||a.localeCompare(b)).map(w=>re(w).source);
+ const block=forbidden.length?new RegExp(forbidden.join('|')):null;
+ function pack(options,capacity){
+  const families=new Map(),last=new Map(),collisions=new Map();
+  options.forEach((v,i)=>{
+   if(len(v.term)+1>capacity)return;
+   if(!families.has(v.family))families.set(v.family,[]);
+   const group=families.get(v.family);
+   if(!group.length||group[0].v.level===v.level)group.push({v,i})
+  });
+  const groups=[...families.values()];
+  groups.forEach((g,j)=>g.forEach(({v})=>keys(v).forEach(k=>{
+    if(last.has(k)&&last.get(k)!==j&&!collisions.has(k))collisions.set(k,1n<<BigInt(collisions.size));
+    last.set(k,j)
+  })));
+  const mask=o=>keys(o).reduce((s,k)=>s|(collisions.get(k)||0n),0n);
+  let dp=[[0,0n,0n]];
+  groups.forEach((g,j)=>{
+   const next=new Map();let keep=0n;
+   for(const [k,bit] of collisions)if(last.get(k)>j)keep|=bit;
+   const insert=(cost,used,bits)=>{const a=cost+'/'+used;if(!next.has(a)||bits>next.get(a)[2])next.set(a,[cost,used,bits])};
+   const choices=g.map(({v,i})=>[len(v.term)+1,mask(v),1n<<BigInt(options.length-1-i)]);
+   for(const [cost,used,bits] of dp){
+    insert(cost,used&keep,bits);
+    for(const [n,m,b] of choices)if(cost+n<=capacity&&!(m&used))insert(cost+n,(m|used)&keep,bits|b)
+   }
+   dp=[...next.values()];
+   if(dp.length>16384)dp=dp.sort((a,b)=>a[2]===b[2]?0:a[2]>b[2]?-1:1).slice(0,16384)
+  });
+  const best=dp.reduce((a,b)=>b[0]>a[0]||b[0]===a[0]&&b[2]>a[2]?b:a);
+  return options.filter((o,i)=>best[2]&(1n<<BigInt(options.length-1-i)))
+ }
+ for(let turn=0;turn<=list.length;turn++){
+  const used=new Set(),chosen=new Set();let left=x.limit+1;
+  for(const phase of [false,true]){
+   while(left>0){
+    const unique=new Set(),options=list.filter(o=>{
+     if(o.seen!==phase||excluded.has(o.term)||unique.has(o.term)||keys(o).some(k=>used.has(k)))return false;
+     unique.add(o.term);return true
+    });
+    const batch=pack(options,left);
+    if(!batch.length)break;
+    for(const o of batch){chosen.add(o);left-=len(o.term)+1;keys(o).forEach(k=>used.add(k))}
+   }
+  }
+  const picked=list.filter(o=>chosen.has(o)),text=picked.map(o=>o.term).join(' '),bad=block&&block.exec(text);
+  if(!bad){
+   d.st=text;d.added=picked.filter(o=>!o.seen).map(o=>o.term);d.reused=picked.filter(o=>o.seen).map(o=>o.term);d.stale=false;
+   change();const t=$('[data-k="st"]');t.value=text;count(t);details();notify('ST 已按当前正文重新计算');return
+  }
+  let end=0;
+  for(const o of picked){end+=o.term.length+1;if(end>bad.index+bad[0].length){excluded.add(o.term);break}}
+ }
+ notify('未能安全组合 ST，请核对词根')
+}
+function position(pos){
+ const d=v(),size=r().size;
+ if(d.pos===pos)return;
+ const remove=s=>s.split(size).join(' ').replace(/\s+/g,' ').replace(/^[, ]+|[, ]+$/g,'');
+ let t=remove(d.title),h=remove(d.highlights);
+ if(pos==='title')t=(t+' '+size).trim();else h=(size+' '+h).trim();
+ if(len(t)>75){notify('标题超过 75 字符，请先缩短标题');return}
+ if(len(h)>125){
+  const next=r().options[pos].slice().sort((a,b)=>b.score-a.score)[0];
+  if(!confirm('将超出 125 字符，是否采用含尺寸的推荐亮点替换当前亮点？'))return;
+  h=next.text
+ }
+ Object.assign(d,{pos,title:t,highlights:h,stale:true});change();render()
+}
+async function clip(s){
+ try{await navigator.clipboard.writeText(s);notify('已复制')}catch{
+   const t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.top='0';document.body.append(t);t.select();
+   let done=false;try{done=document.execCommand('copy')}catch{}t.remove();if(done)notify('已复制');else prompt('请复制下方内容',s)
+ }
+}
+function jump(){render();const y=$('section').getBoundingClientRect().top-$('header').offsetHeight;if(y<0)window.scrollBy(0,y-8)}
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('[data-a]');if(!el)return;
+ ev.preventDefault();const [a,k]=el.dataset.a.split(':'),d=v(),n=Number(k);
+ switch(a){
+  case 'save':save();break;
+  case 'csv':exportAll();break;
+  case 'variant':idx=n;jump();break;
+  case 'tab':tab=n;jump();break;
+  case 'copy':clip(path(k));break;
+  case 'allcopy':clip([d.title,d.highlights,...d.b,d.description,d.st].join('\n\n'));break;
+  case 'adopt':d.highlights=r().options[d.pos].find(o=>o.mode===k).text;d.stale=true;change();render();notify('已应用当前方案');break;
+  case 'position':position(k);break;
+  case 'plain':case 'emoji':{
+    const j=Number($('#slot'+k).value),s=d.p[n];const m=s.match(/^\S+?【([^】]+)】(.+)$/u);
+    if(a==='plain'&&!m){notify('请核对表情与小标题格式');break}
+    d.b[j]=a==='plain'?m[1]+': '+m[2]:s;d.stale=true;change();tab=0;jump();$('[data-k="b.'+j+'"]').scrollIntoView({block:'center'});break
+  }
+  case 'recalc':recalc();break;
+  case 'reset':if(confirm('恢复本子体所有文案、问答和 ST 至生成时的版本？')){data[idx]=clone(db.initial[idx]);change();jump()}break;
+  case 'qcsv':csv([['MSKU','类型','标题或问题','正文或回答','原核实状态'],...d.qa.map(x=>[r().sku,'QA',...x]),...d.cases.map(x=>[r().sku,'场景',...x,''])],'QA');break;
+  case 'kc':csv([['父体SKU','MSKU','ID','词条','原等级','频次','百分比','亮点覆盖','前台覆盖','原型合计',...names,'十点','QA','场景','ST','限制说明'],...report.map(o=>[r().parent,r().sku,o.e[0],o.e[1],o.e[2],o.e[6],o.e[7],o.hi,o.match,o.total,...o.a,r().restrictions[o.e[0]]])],'Coverage');break
+ }
+});
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.id==='find')sidebar();
+ if(t.id==='q'){query=t.value;rows()}
+ if(t.dataset.k){
+  path(t.dataset.k,t.value);if(!/^(p|qa|cases)\./.test(t.dataset.k))v().stale=true;
+  change();count(t);missing();details()
+ }
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='filter'){filter=ev.target.value;rows()}});
+window.addEventListener('resize',()=>all('textarea').forEach(resize));
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}});
+$('#product').textContent=db.product;$('#intro').textContent='人工分级已锁定　·　'+db.catalog.length+' 条词库记录　·　保存 HTML 可带走全部修改';$('#num').textContent='子体　'+data.length;render();
+})();
+</script></body></html>
